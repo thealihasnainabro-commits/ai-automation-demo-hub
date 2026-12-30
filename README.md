@@ -1,16 +1,25 @@
 # AI Automation Demo Hub
 
-A static site presenting 36 authored synthetic scenarios across three proposed AI workflows: Riviera hospitality voice agent (12), Patientdesk dental front desk (12), and Locata referral/document validation (12).
+A static, single-page demo library containing 36 authored synthetic scenarios across three proposed workflows:
 
-Each scenario preserves the supplied POC fields: id, category, difficulty, input, expected, and risk. The site provides topic and difficulty filters. It does not execute tests, call AI models, or assign pass/fail results.
+- **Riviera** — hospitality voice agent (12 scenarios)
+- **Patientdesk.ai** — dental front desk (12 scenarios)
+- **Locata** — referral and authorization document validation (12 scenarios)
 
-All scenario data is synthetic. No named company's product was tested, and no live integrations or performance claims are made. The source POC's run_eval.py is preserved unchanged as a keyword-triage aid requiring human review; it is not a pass/fail evaluator.
+Each scenario preserves the supplied source fields: `id`, `category`, `difficulty`, `input`, `expected`, and `risk`. The site provides topic and difficulty filters.
 
-## Files
-- public/index.html, public/styles.css, public/app.js, public/cases.js — website
-- public/downloads/all-36-synthetic-scenarios.json — combined scenario records
-- public/downloads/*-scenarios.json — per-company records
-- public/downloads/original-poc-source/ — original POC source and evidence notes
+## Evidence boundary
 
-## Deploy
-Static site; publish directory is public. netlify.toml retains a production build hold (ignore = "exit 0"). Do not remove it without explicit approval.
+All scenario data is synthetic and written in advance. The website does not run an AI model, execute tests, assign pass/fail outcomes, or connect to external systems. No product belonging to Riviera, Patientdesk.ai, or Locata was accessed or evaluated. These examples are workflow concepts only, not vendor benchmarks or performance claims.
+
+The scenario payload is embedded in `public/cases.js` as compressed JSON and decoded in the browser. The explorer UI is in `public/app.js`; the static page and styling are in `public/index.html` and `public/styles.css`.
+
+The original seven-file POC execution pack is not published as a download in this repository.
+
+## Local preview
+
+Serve the `public` directory with any static file server. There is no build step or dependency installation.
+
+## Netlify
+
+The site publishes from `public/`. `netlify.toml` retains a production build hold (`ignore = "exit 0"`). Do not remove that hold without explicit approval. The current client-review URL is a deploy preview, not the production site.
