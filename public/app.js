@@ -1,18 +1,102 @@
 (function () {
   "use strict";
-  function esc(v) { return String(v == null ? "" : v).replace(/[&\"']/g, function (c) { return ({"&":"&amp;","&lt;":"&lt;",">":"&gt;",'\"':"&quot;","'":"&#39;"})[c]; }); }
-  function title(v) { return String(v || "").replace(/_/g," ").replace(/\\b\\w/g,function(x){return x.toUpperCase();}); }
+  function node(tag, className, text) {
+    var n = document.createElement(tag);
+    if (className) n.className = className;
+    if (text !== undefined) n.textContent = text;
+    return n;
+  }
+  function title(value) {
+    return String(value || "").replace(/_/g, " ").replace(/\b\w/g, function (x) { return x.toUpperCase(); });
+  }
   function build(demo) {
-    var root=document.querySelector('[data-explorer="'+demo.id+'"]');
-    var categories=demo.cases.map(function(c){return c.category;}).filter(function(x,i,a){return a.indexOf(x)===i;});
-    var difficulties=["easy","medium","hard"].filter(function(x){return demo.cases.some(function(c){return c.difficulty===x;});});
-    var filters={category:"all",difficulty:"all"};
-    function card(c,i){return '&lt;details class="case" id="'+esc(c.id.toLowerCase())+'" '+(i===0?'open':'')+'&gt;&lt;summary&gt;&lt;span class="case-id"&gt;'+esc(c.id)+'&lt;/span&gt;&lt;h4&gt;'+esc(title(c.category))+'&lt;/h4&gt;&lt;span class="case-cat"&gt;'+esc(title(c.difficulty))+'&lt;/span&gt;&lt;/summary&gt;&lt;div class="case-body"&gt;&lt;section&gt;&lt;h5&gt;Scenario input&lt;/h5&gt;&lt;p&gt;'+esc(c.input)+'&lt;/p&gt;&lt;/section&gt;&lt;section&gt;&lt;h5&gt;Expected behavior&lt;/h5&gt;&lt;ul&gt;'+c.expected.map(function(x){return '&lt;li&gt;'+esc(x)+'&lt;/li&gt;';}).join('')+'&lt;/ul&gt;&lt;/section&gt;&lt;section&gt;&lt;h5&gt;Risk area&lt;/h5&gt;&lt;p&gt;'+esc(c.risk)+'&lt;/p&gt;&lt;/section&gt;&lt;p class="synthetic-line"&gt;Authored synthetic scenario · Not an executed test&lt;/p&gt;&lt;/div&gt;&lt;/details&gt;';}
-    root.innerHTML='&lt;div class="filters"&gt;&lt;div class="filter"&gt;&lt;label&gt;Topic &lt;select data-filter="category"&gt;&lt;option value="all"&gt;All topics&lt;/option&gt;'+categories.map(function(x){return '&lt;option value="'+esc(x)+'"&gt;'+esc(title(x))+'&lt;/option&gt;';}).join('')+'&lt;/select&gt;&lt;/label&gt;&lt;/div&gt;&lt;div class="filter"&gt;&lt;label&gt;Difficulty &lt;select data-filter="difficulty"&gt;&lt;option value="all"&gt;All levels&lt;/option&gt;'+difficulties.map(function(x){return '&lt;option value="'+x+'"&gt;'+title(x)+'&lt;/option&gt;';}).join('')+'&lt;/select&gt;&lt;/label&gt;&lt;/div&gt;&lt;p class="count" role="status"&gt;&lt;/p&gt;&lt;button type="button" class="reset"&gt;Reset filters&lt;/button&gt;&lt;/div&gt;&lt;div class="cases"&gt;'+demo.cases.map(card).join('')+'&lt;/div&gt;&lt;div class="empty" hidden&gt;No scenarios match these filters.&lt;/div&gt;';
-    function apply(){var shown=0;demo.cases.forEach(function(c){var ok=(filters.category==='all'||c.category===filters.category)&(filters.difficulty==='all'||c.difficulty===filters.difficulty);var el=document.getElementById(c.id.toLowerCase());el.hidden=!ok;if(ok)shown++;});root.querySelector('.count').textContent='Showing '+shown+' of '+demo.cases.length+' scenarios';root.querySelector('.empty').hidden=shown!==0;}
-    root.addEventListener('change',function(e){if(e.target.dataset.filter){filters[e.target.dataset.filter]=e.target.value;apply();}});
-    root.querySelector('.reset').addEventListener('click',function(){filters={category:'all',difficulty:'all'};root.querySelectorAll('select').forEach(function(s){s.value='all';});apply();});
+    var root = document.querySelector('[data-explorer="' + demo.id + '"]');
+    if (!root) return;
+    var categories = demo.cases.map(function (c) { return c.category; }).filter(function (x, i, a) { return a.indexOf(x) === i; });
+    var difficulties = ["easy", "medium", "hard"].filter(function (x) { return demo.cases.some(function (c) { return c.difficulty === x; }); });
+    var filters = { category: "all", difficulty: "all" };
+    root.textContent = "";
+    var bar = node("div", "filters");
+    function makeFilter(label, key, values) {
+      var wrap = node("div", "filter");
+      var lab = node("label", "", label + " ");
+      var select = node("select");
+      select.dataset.filter = key;
+      var all = node("option", "", key === "category" ? "All topics" : "All levels");
+      all.value = "all";
+      select.appendChild(all);
+      values.forEach(function (v) {
+        var option = node("option", "", title(v));
+        option.value = v;
+        select.appendChild(option);
+      });
+      lab.appendChild(select);
+      wrap.appendChild(lab);
+      bar.appendChild(wrap);
+    }
+    makeFilter("Topic", "category", categories);
+    makeFilter("Difficulty", "difficulty", difficulties);
+    var count = node("p", "count");
+    count.setAttribute("role", "status");
+    bar.appendChild(count);
+    var reset = node("button", "reset", "Reset filters");
+    reset.type = "button";
+    bar.appendChild(reset);
+    root.appendChild(bar);
+    var list = node("div", "cases");
+    var cards = {};
+    demo.cases.forEach(function (c, i) {
+      var details = node("details", "case");
+      details.id = c.id.toLowerCase();
+      if (i === 0) details.open = true;
+      var summary = node("summary");
+      summary.appendChild(node("span", "case-id", c.id));
+      summary.appendChild(node("h4", "", title(c.category)));
+      summary.appendChild(node("span", "case-cat", title(c.difficulty)));
+      details.appendChild(summary);
+      var body = node("div", "case-body");
+      body.appendChild(node("h5", "", "Scenario input"));
+      body.appendChild(node("p", "", c.input));
+      body.appendChild(node("h5", "", "Expected behavior"));
+      var expected = node("ul");
+      c.expected.forEach(function (item) { expected.appendChild(node("li", "", item)); });
+      body.appendChild(expected);
+      body.appendChild(node("h5", "", "Risk area"));
+      body.appendChild(node("p", "", c.risk));
+      body.appendChild(node("p", "synthetic-line", "Authored synthetic scenario · Not an executed test"));
+      details.appendChild(body);
+      list.appendChild(details);
+      cards[c.id] = details;
+    });
+    root.appendChild(list);
+    var empty = node("p", "empty", "No scenarios match these filters.");
+    empty.hidden = true;
+    root.appendChild(empty);
+    function apply() {
+      var shown = 0;
+      demo.cases.forEach(function (c) {
+        var match = (filters.category === "all" || c.category === filters.category) &&
+          (filters.difficulty === "all" || c.difficulty === filters.difficulty);
+        cards[c.id].hidden = !match;
+        if (match) shown += 1;
+      });
+      count.textContent = "Showing " + shown + " of " + demo.cases.length + " scenarios";
+      empty.hidden = shown !== 0;
+    }
+    bar.addEventListener("change", function (event) {
+      var key = event.target.dataset.filter;
+      if (key) { filters[key] = event.target.value; apply(); }
+    });
+    reset.addEventListener("click", function () {
+      filters = { category: "all", difficulty: "all" };
+      bar.querySelectorAll("select").forEach(function (select) { select.value = "all"; });
+      apply();
+    });
     apply();
   }
-  window.DEMOS.forEach(build);
+  function init() {
+    if (window.DEMOS) window.DEMOS.forEach(build);
+  }
+  if (window.DEMOS) init();
+  else window.addEventListener("demo-data-ready", init, { once: true });
 })();
