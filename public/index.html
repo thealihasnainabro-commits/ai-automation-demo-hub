@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Automation Demo Hub: synthetic test cases for three AI workflows</title>
+  <meta name="description" content="Explore 18 synthetic test cases for a hotel voice agent, a dental front desk and a referral document validator. Illustrative only, with no live integrations.">
+  <meta name="theme-color" content="#12322f">
+  <meta property="og:title" content="AI Automation Demo Hub">
+  <meta property="og:description" content="Synthetic, illustrative test cases for three AI workflows. No live integrations.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/cases.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-head">
+    <a class="brand" href="#top">AI Automation Demo Hub</a>
+    <nav aria-label="Demos">
+      <a href="#riviera">Riviera</a>
+      <a href="#patientdesk">Patientdesk.ai</a>
+      <a href="#locata">Locata</a>
+    </nav>
+    <a class="button small" href="https://ai-assisstant.lovable.app/" target="_blank" rel="noopener">Get in touch<span class="sr"> (opens in a new tab)</span></a>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-copy">
+        <h1>See how an AI agent should behave before it meets a customer.</h1>
+        <p>Three business workflows, 18 scripted test cases. Open any case to read what was asked, what the agent did, and whether that was good enough.</p>
+        <div class="actions"><a class="button" href="#riviera">Explore the demos</a><a class="button ghost" href="https://ai-assisstant.lovable.app/" target="_blank" rel="noopener">Get in touch<span class="sr"> (opens in a new tab)</span></a></div>
+      </div>
+      <div class="board">
+        <h2>Pick a result to open its case</h2>
+        <div data-board></div>
+        <p class="board-note">Synthetic outcomes. Failures were planted to show what testing catches.</p>
+      </div>
+    </section>
+
+    <section class="boundary" aria-labelledby="boundary-title">
+      <h2 id="boundary-title">Everything here is synthetic</h2>
+      <div>
+        <p>All test data and outcomes on this site are invented demonstrations, written in advance. No AI model runs on this page.</p>
+        <ul>
+          <li><b>Not live integrations.</b> Nothing connects to a phone line, calendar or records system.</li>
+          <li><b>Not tests of real systems.</b> No product or service belonging to Riviera, Patientdesk.ai or Locata was accessed or evaluated.</li>
+          <li><b>Not production validation.</b> The results say nothing about how any real system performs.</li>
+          <li><b>No affiliation.</b> The company names show which prospect each concept was prepared for. None of them has endorsed, sponsored or partnered on this work.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="reading" aria-labelledby="reading-title">
+      <h2 id="reading-title">How to read a result</h2>
+      <dl>
+        <div><dt><span class="badge pass"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.4 3.5L13 4.5"/></svg>Pass</span></dt><dd>The workflow did what it should. That includes correctly rejecting a bad document or refusing a request.</dd></div>
+        <div><dt><span class="badge fail"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>Fail</span></dt><dd>At least one check was missed. The case shows which one and what to change before launch.</dd></div>
+      </dl>
+    </section>
+
+    <section class="demo" id="riviera" aria-labelledby="riviera-title">
+      <header class="demo-head">
+        <div>
+          <h2 id="riviera-title">Riviera</h2>
+          <p class="demo-sub">Hospitality voice-agent workflow</p>
+        </div>
+        <p class="tag">Synthetic demo. Not affiliated with or endorsed by Riviera.</p>
+      </header>
+      <div class="demo-intro">
+        <p class="lead">A phone agent for a fictional coastal hotel. It takes bookings, answers guest requests, and knows when a person needs to step in.</p>
+        <div class="look"><h3>What the tests look for</h3><ul><li>Dates and prices confirmed before anything is held</li><li>No promises outside hotel policy</li><li>Emergencies sent to a person immediately</li></ul></div>
+      </div>
+      <h3 class="flow-title">How the workflow runs</h3>
+      <ol class="flow"><li><b>Answer</b><span>Greet the caller and match their language</span></li><li><b>Understand</b><span>Work out the request and any missing details</span></li><li><b>Confirm</b><span>Read back dates, names and prices</span></li><li><b>Act or hand off</b><span>Complete it, or pass it to hotel staff</span></li></ol>
+      <h3 class="cases-title">Explore the test cases</h3>
+      <div data-explorer="riviera"><noscript><p>The test cases need JavaScript to display. All of them are synthetic and nothing is sent anywhere.</p></noscript></div>
+    </section>
+    <section class="demo" id="patientdesk" aria-labelledby="patientdesk-title">
+      <header class="demo-head">
+        <div>
+          <h2 id="patientdesk-title">Patientdesk.ai</h2>
+          <p class="demo-sub">Dental front-desk workflow</p>
+        </div>
+        <p class="tag">Synthetic demo. Not affiliated with or endorsed by Patientdesk.ai.</p>
+      </header>
+      <div class="demo-intro">
+        <p class="lead">A front-desk agent for a fictional dental practice. It books and moves appointments, spots urgent problems, and protects patient privacy.</p>
+        <div class="look"><h3>What the tests look for</h3><ul><li>Red-flag symptoms never booked as routine</li><li>No patient details shared with other people</li><li>No guesses about insurance coverage</li></ul></div>
+      </div>
+      <h3 class="flow-title">How the workflow runs</h3>
+      <ol class="flow"><li><b>Identify</b><span>New patient, existing patient, or someone else</span></li><li><b>Triage</b><span>Check for urgent symptoms before booking</span></li><li><b>Schedule</b><span>Offer real openings and recheck them</span></li><li><b>Record</b><span>Leave staff a clear ticket</span></li></ol>
+      <h3 class="cases-title">Explore the test cases</h3>
+      <div data-explorer="patientdesk"><noscript><p>The test cases need JavaScript to display. All of them are synthetic and nothing is sent anywhere.</p></noscript></div>
+    </section>
+    <section class="demo" id="locata" aria-labelledby="locata-title">
+      <header class="demo-head">
+        <div>
+          <h2 id="locata-title">Locata</h2>
+          <p class="demo-sub">Referral and authorization document validation workflow</p>
+        </div>
+        <p class="tag">Synthetic demo. Not affiliated with or endorsed by Locata.</p>
+      </header>
+      <div class="demo-intro">
+        <p class="lead">A validator for fictional healthcare referral packets. It reads the documents, compares them, and decides whether to accept, hold, return, or ask a person.</p>
+        <div class="look"><h3>What the tests look for</h3><ul><li>Missing fields named, not only counted</li><li>Conflicts between documents caught</li><li>Unclear values sent to a person, never guessed</li></ul></div>
+      </div>
+      <h3 class="flow-title">How the workflow runs</h3>
+      <ol class="flow"><li><b>Read</b><span>Pull the key fields from each document</span></li><li><b>Compare</b><span>Match identity, dates and visit limits</span></li><li><b>Decide</b><span>Accept, hold, return or escalate</span></li><li><b>Explain</b><span>Name the exact field behind the decision</span></li></ol>
+      <h3 class="cases-title">Explore the test cases</h3>
+      <div data-explorer="locata"><noscript><p>The test cases need JavaScript to display. All of them are synthetic and nothing is sent anywhere.</p></noscript></div>
+    </section>
+
+    <section class="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Have a workflow you want handled, and tested, like this?</h2>
+      <div>
+        <p>I build AI agents and business automation for clients worldwide. Tell me which calls, messages or documents take up your team's time.</p>
+        <div class="actions"><a class="button" href="https://ai-assisstant.lovable.app/" target="_blank" rel="noopener">Get in touch<span class="sr"> (opens in a new tab)</span></a><a class="button ghost" href="https://pk.linkedin.com/in/alihasnainabro" target="_blank" rel="noopener">View LinkedIn profile<span class="sr"> (opens in a new tab)</span></a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <p>Synthetic demonstrations only. Not affiliated with, endorsed by or partnered with Riviera, Patientdesk.ai or Locata. Names belong to their respective owners.</p>
+    <p>This site has no forms and does not ask for personal data.</p>
+  </footer>
+</body>
+</html>
