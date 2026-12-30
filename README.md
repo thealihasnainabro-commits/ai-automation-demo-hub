@@ -1,27 +1,25 @@
 # AI Automation Demo Hub
 
-A static, single-page site that lets prospective clients explore how three AI workflows should behave:
+A static, single-page demo library containing 36 authored synthetic scenarios across three proposed workflows:
 
-- **Riviera**: hospitality voice agent
-- **Patientdesk.ai**: dental front desk
-- **Locata**: referral and authorization document validation
+- **Riviera** — hospitality voice agent (12 scenarios)
+- **Patientdesk.ai** — dental front desk (12 scenarios)
+- **Locata** — referral and authorization document validation (12 scenarios)
 
-Each demo has six scripted test cases (four pass, two fail) with filters, expandable details and a step-by-step replay.
+Each scenario preserves the supplied source fields: `id`, `category`, `difficulty`, `input`, `expected`, and `risk`. The site provides topic and difficulty filters.
 
-**All data and outcomes are synthetic.** There are no live integrations, no tests of the named companies' systems, and no affiliation with or endorsement by them. The site has no forms, API keys or AI calls.
+## Evidence boundary
 
-## Technology
+All scenario data is synthetic and written in advance. The website does not run an AI model, execute tests, assign pass/fail outcomes, or connect to external systems. No product belonging to Riviera, Patientdesk.ai, or Locata was accessed or evaluated. These examples are workflow concepts only, not vendor benchmarks or performance claims.
 
-Plain HTML, CSS and JavaScript with no build step or dependencies. Archivo is self-hosted. Hosted on Netlify from `public/`.
+The scenario payload is embedded in `public/cases.js` as compressed JSON and decoded in the browser. The explorer UI is in `public/app.js`; the static page and styling are in `public/index.html` and `public/styles.css`.
 
-## Run locally
+The original seven-file POC execution pack is not published as a download in this repository.
 
-Serve the `public` folder with any static server:
+## Local preview
 
-```bash
-npx serve public
-```
+Serve the `public` directory with any static file server. There is no build step or dependency installation.
 
-## Edit the scenarios
+## Netlify
 
-All scenarios live in `public/cases.js`. The page renders them, and counts on the result board update automatically. If the total changes, update "18" in `public/index.html`.
+The site publishes from `public/`. `netlify.toml` retains a production build hold (`ignore = "exit 0"`). Do not remove that hold without explicit approval. The current client-review URL is a deploy preview, not the production site.
