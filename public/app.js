@@ -7,7 +7,7 @@
     return n;
   }
   function title(value) {
-    return String(value || "").replace(/_/g, " ").replace(/\b\w/g, function (x) { return x.toUpperCase(); });
+    return String(value || "").replace(/\_/g, " ").replace(/\b\w/g, function (x) { return x.toUpperCase(); });
   }
   function build(demo) {
     var root = document.querySelector('[data-explorer="' + demo.id + '"]');
@@ -95,6 +95,59 @@
     apply();
   }
   function init() {
+    document.title = "AI Automation Demo Hub | 36 synthetic workflow scenarios";
+    
+    var heroH1 = document.querySelector('.hero-copy h1');
+    if (heroH1) {
+      heroH1.textContent = "See how an AI workflow should behave before it meets a customer.";
+    }
+    
+    var heroCopy = document.querySelector('.hero-copy');
+    if (heroCopy) {
+      var paragraphs = heroCopy.querySelectorAll('p');
+      if (paragraphs.length > 1) {
+        paragraphs[1].textContent = "Explore 36 authored synthetic scenarios across three business workflows: hospitality voice support, dental front-desk operations and referral-document validation.";
+      }
+    }
+    
+    var boardH2 = document.querySelector('.board h2');
+    if (boardH2) {
+      boardH2.textContent = "Three workflow concepts";
+    }
+    
+    var board = document.querySelector('[data-board]');
+    if (board) {
+      board.textContent = "";
+      if (window.DEMOS) {
+        window.DEMOS.forEach(function(demo) {
+          var row = node("div", "board-row");
+          var link = node("a", "", demo.name);
+          link.href = "#" + demo.id;
+          row.appendChild(link);
+          
+          var desc = node("p", "", demo.cases.length + " authored synthetic scenarios");
+          row.appendChild(desc);
+          
+          board.appendChild(row);
+        });
+      }
+    }
+    
+    var boardNote = document.querySelector('.board-note');
+    if (boardNote) {
+      boardNote.textContent = "These are authored examples, not executed tests or measured product results.";
+    }
+    
+    var reading = document.querySelector('.reading');
+    if (reading) {
+      reading.remove();
+    }
+    
+    var sourceDownload = document.querySelector('.source-download');
+    if (sourceDownload) {
+      sourceDownload.remove();
+    }
+    
     if (window.DEMOS) window.DEMOS.forEach(build);
   }
   if (window.DEMOS) init();
