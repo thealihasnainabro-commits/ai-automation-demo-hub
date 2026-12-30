@@ -102,12 +102,9 @@
       heroH1.textContent = "See how an AI workflow should behave before it meets a customer.";
     }
     
-    var heroCopy = document.querySelector('.hero-copy');
-    if (heroCopy) {
-      var paragraphs = heroCopy.querySelectorAll('p');
-      if (paragraphs.length > 1) {
-        paragraphs[1].textContent = "Explore 36 authored synthetic scenarios across three business workflows: hospitality voice support, dental front-desk operations and referral-document validation.";
-      }
+    var heroParagraph = heroH1 && heroH1.nextElementSibling;
+    if (heroParagraph && heroParagraph.tagName === 'P') {
+      heroParagraph.textContent = "Explore 36 authored synthetic scenarios across three business workflows: hospitality voice support, dental front-desk operations and referral-document validation.";
     }
     
     var boardH2 = document.querySelector('.board h2');
